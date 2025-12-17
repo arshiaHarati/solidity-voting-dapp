@@ -143,6 +143,4 @@ contract BasicVoting is WhitelistModule, SecretVotingModule, Ownable  {
         return voterCount;
     }
 
-
-
 }
