@@ -1,45 +1,38 @@
 const hre = require("hardhat");
+const fs = require("fs");
+const path = require("path");
 
 async function main() {
-    const mode = process.env.MODE || "basic"; 
+  const candidates = ["Alice", "Bob", "Charlie"];
 
-    const candidates = ["Alice", "Bob", "Charlie"];
+  const BasicVoting = await hre.ethers.getContractFactory("BasicVoting");
+  const voting = await BasicVoting.deploy(candidates);
+  await voting.waitForDeployment();
 
-    if (mode === "basic") {
-        const BasicVoting = await hre.ethers.getContractFactory("BasicVoting");
-        const voting = await BasicVoting.deploy(candidates);
-        await voting.waitForDeployment();
+  const address = await voting.getAddress();
+  console.log("BasicVoting deployed to:", address);
 
-        console.log("MODE: basic");
-        console.log("BasicVoting deployed to:", await voting.getAddress());
-        console.log("Candidates:", candidates);
-        return;
-    }
+  const artifact = await hre.artifacts.readArtifact("BasicVoting");
 
-    if (mode === "token") {
-        const initialSupply = hre.ethers.parseUnits("1000000", 18);
+  const deployed = {
+    network: "localhost",
+    chainId: 31337,
+    BasicVoting: {
+      address,
+      abi: artifact.abi,
+    },
+  };
 
-        const VoterToken = await hre.ethers.getContractFactory("VoterToken");
-        const token = await VoterToken.deploy(initialSupply);
-        await token.waitForDeployment();
+  const outDir = path.join(__dirname, "..", "frontend", "src");
+  const outFile = path.join(outDir, "deployed.json");
 
-        const tokenAddress = await token.getAddress();
-        console.log("VoterToken deployed to:", tokenAddress);
+  fs.mkdirSync(outDir, { recursive: true });
 
-        const TokenVoting = await hre.ethers.getContractFactory("TokenVoting");
-        const voting = await TokenVoting.deploy(tokenAddress, candidates);
-        await voting.waitForDeployment();
-
-        console.log("MODE: token");
-        console.log("TokenVoting deployed to:", await voting.getAddress());
-        console.log("Candidates:", candidates);
-        return;
-    }
-
-    throw new Error(`Unknown MODE: ${mode}`);
+  fs.writeFileSync(outFile, JSON.stringify(deployed, null, 2));
+  console.log("Saved:", outFile);
 }
 
 main().catch((e) => {
-    console.error(e);
-    process.exitCode = 1;
+  console.error(e);
+  process.exitCode = 1;
 });
