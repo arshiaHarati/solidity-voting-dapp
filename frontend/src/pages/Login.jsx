@@ -36,7 +36,7 @@ const Login = ({ wallet }) => {
   };
 
   return (
-<div className="flex h-[90%]  ">
+<div className="flex h-[90%]">
   <div className="invisible md:visible w-[50%] bg-slate-50 h-[90%] flex flex-col justify-center items-center flex-wrap dark:bg-slate-800 ">
 
     <div className="grid grid-rows-2 grid-flow-col w-[50%] ">
@@ -55,7 +55,7 @@ const Login = ({ wallet }) => {
   </div>
 
   <div className="w-[100%] h-[100%] -mt-10 md:mt-0 md:w-[48%] md:h-[90%] bg-slate-50 flex justify-center items-center  absolute md:relative dark:bg-slate-800  ">
-    
+
     <div className="bg-white w-[90%] h-[80%] md:p-10 md:w-[70%] md:h-[95%] flex flex-col justify-center items-center space-y-20  rounded-xl dark:bg-slate-900 shadow-2xl  dark:shadow-cyan-500/50  ">
       <div>
         <img
@@ -69,7 +69,7 @@ const Login = ({ wallet }) => {
       </div>
 
       <div>
-        {walletConnected ? 
+        {walletConnected ?
         (
           <button className=" bg-[#4263EB] p-3 text-xl md:text-base  rounded-md text-white hover:bg-[#4e6dec] shadow-2xl shadow-[#4e6dec]  transition-all duration-700 hover:shadow-[0_3px_10px_rgb(0.4,0.4,0.4,0.4)] dark:hover:shadow-cyan-500/50">
             Connected to Wallet
@@ -87,7 +87,7 @@ const Login = ({ wallet }) => {
     </div>
   </div>
 
-</div> 
+</div>
   );
 };
 

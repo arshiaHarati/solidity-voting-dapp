@@ -1,20 +1,11 @@
 /** @type {import('tailwindcss').Config} */
-const colors = require('tailwindcss/colors')
-
 module.exports = {
     content: [
+        "./index.html",
         "./src/**/*.{js,jsx,ts,tsx}",
     ],
-    darkMode: "class",
-
     theme: {
-        extend: {
-            colors: {
-                'light-blue': colors.lightBlue,
-                cyan: colors.cyan,
-            },
-        },
+        extend: {},
     },
-    variants: {},
     plugins: [],
 }
